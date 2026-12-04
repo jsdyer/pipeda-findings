@@ -1,10 +1,18 @@
 {
- "retrieved": "2026-11-27",
- "count": 174,
- "latest": "2026-10-26",
+ "retrieved": "2026-12-04",
+ "count": 175,
+ "latest": "2026-12-03",
  "earliest": "2001-04-20",
  "url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/",
  "records": [
+  {
+   "title": "Compliance Letter to the Office of the Privacy Commissioner of Canada (“OPC”) by Meta Platforms, Inc. (“Meta”)",
+   "url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2026/2026-meta-cl/",
+   "published": "2026-12-03",
+   "kind": "Compliance letter",
+   "findingDate": "",
+   "id": ""
+  },
   {
    "title": "Compliance Letter to the Office of the Privacy Commissioner of Canada (“OPC”) by Loblaw Companies Limited (“Loblaw”)",
    "url": "https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2026/2026-loblaw-cl/",
