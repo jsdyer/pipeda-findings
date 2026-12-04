@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import os
 import shutil
 import tempfile
 import threading
@@ -24,12 +25,26 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.wait_for_selector("#rows article")
+                page.click('[data-trail="loyalty-cards"]')
+                assert page.locator('#rows article').count() == 2
+                page.reload()
+                page.wait_for_selector('#rows article')
+                assert page.locator('#rows article').count() == 2
+                page.click('#add')
+                assert page.locator('#pins article').count() == 2
+                with page.expect_download() as download:
+                    page.click('#export')
+                assert download.value.suggested_filename.endswith('.txt')
+                page.click('#guide a')
+                assert page.locator('article').count() == 2
+                page.locator('nav a').first.click()
+                page.wait_for_selector('#rows article')
                 page.fill("#query","2026-003")
                 page.select_option("#outcome","Conditionally resolved")
                 assert page.locator("#rows article").count() == 1

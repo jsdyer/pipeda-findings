@@ -6,3 +6,8 @@ export function search(records,annotations,{q='',kind='',year='',outcome=''}){
  });
 }
 export function citation(r){return [r.title,r.kind+(r.id?' #'+r.id:''),'Published '+r.published,r.findingDate?'Findings dated '+r.findingDate:'',r.url].filter(Boolean).join('\n');}
+
+export function collection(records,trail){
+ if(!trail)return records;
+ return trail.keys.flatMap(key=>records.filter(r=>r.url.replace(/\/$/,'').split('/').pop()===key));
+}

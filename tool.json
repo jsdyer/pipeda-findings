@@ -1,7 +1,7 @@
 {
   "id": "pipeda-findings",
   "title": "PIPEDA Findings",
-  "description": "Search published Canadian privacy investigations, compare issue-level findings and save citations to the original records.",
+  "description": "Explore Canadian privacy investigations about loyalty cards, tracking, AI and data breaches. Compare findings and save citations to original decisions.",
   "category": "explorers",
   "tags": [
     "privacy",
@@ -9,7 +9,11 @@
     "PIPEDA",
     "access",
     "consent",
-    "retention"
+    "retention",
+    "Privacy Commissioner",
+    "data breaches",
+    "surveillance",
+    "AI"
   ],
   "icon": "gavel",
   "url": "/pipeda-findings/",

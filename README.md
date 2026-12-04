@@ -3,8 +3,10 @@
 [Open PIPEDA Findings](https://coolcode.ca/pipeda-findings/)
 
 <!-- coolcode:guide -->
-Search for Bell and open report 2026-003. Its access-response deadline, cellphone-log procedures and openness issue have separate conclusions. The record gives both the findings date and the publication date.
+Start with Closing a loyalty account to read the Loblaw investigation alongside its later compliance letter. Each of six collections has a reading guide and opens a filtered set of original documents. Add a set to your reading list and export its citations.
 <!-- /coolcode:guide -->
+
+The six editorial collections in [trails.json](web/data/trails.json) identify documents by source URL suffix, preserving separate publications with a shared report number. Each build verifies these links against the catalogue and generates the case guides and sitemap. Filters appear in the URL when sharing a view. Reading lists stay in the current tab and are excluded from shared links.
 
 The first edition indexes 173 items in the OPC business-investigations catalogue, published April 20, 2001 through October 26, 2026. This is the selection the Commissioner lists publicly. It includes findings, case summaries, compliance letters and other document types. It cannot establish how often the OPC investigated a business or how often a complainant prevailed.
 

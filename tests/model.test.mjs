@@ -6,3 +6,9 @@ test('an outcome belongs to its reviewed issue and a missing annotation stays se
  const a={'2026-001':{org:'Respondent',issues:[['Timing','Resolved','Timing issue']]}};
  assert.equal(search(rows,a,{outcome:'Resolved'}).length,1);assert.equal(search(rows,a,{q:'unannotated'}).length,1);assert(citation(rows[0]).includes('2026-001'));
 });
+import {collection} from '../web/model.mjs';
+test('reading order preserves separate documents with the same report ID',()=>{
+ const a=[{id:'1',url:'https://example.org/report/'},{id:'1',url:'https://example.org/overview/'}];
+ assert.deepEqual(collection(a,{keys:['overview','report']}),[a[1],a[0]]);
+ assert.deepEqual(collection(a,undefined),a);
+});

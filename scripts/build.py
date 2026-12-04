@@ -52,7 +52,8 @@ def build(root=ROOT):
         stage = Path(temporary) / "site"
         shutil.copytree(web, stage)
         index = stage / "index.html"
-        page = index.read_text(encoding="utf-8")
+        from discovery import generate
+        page = index.read_text(encoding="utf-8").replace("{{TRAILS}}",generate(stage))
         for token, key in {"TITLE": "title", "DESCRIPTION": "description", "TOOL_ID": "id", "SOURCE_URL": "source"}.items():
             placeholder = "{{" + token + "}}"
             if placeholder not in page:
